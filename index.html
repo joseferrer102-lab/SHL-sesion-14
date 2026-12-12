@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 14: Respuesta a Derrames Químicos — Edición Accesible ACACIA / UDL</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA DE ACCESIBILIDAD UNIVERSAL (Guía ACACIA / UDL / WCAG 2.1 AAA)
+           - Tipografía sin gracias (Sans-Serif): Trebuchet MS (Sección 3.1 ACACIA)
+           - Tamaño base >= 20px (~15-22pt escalable hasta 28px; nunca < 14pt - Sección 3.2)
+           - Independencia del color: bordes, símbolos, jerarquía numérica y etiquetas (Sección 4.8 y 4.11)
+           ========================================================================== */
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #EFF6FF;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            /* Paleta Institucional UADY / ACACIA Alto Contraste */
+            --brand-primary: #1E3A8A;      /* Azul marino profundo (Contraste > 10:1) */
+            --brand-acacia: #6B1D5C;       /* Púrpura institucional ACACIA (Contraste > 9:1) */
+            --brand-gold: #854D0E;         /* Dorado oscuro accesible (Contraste > 7:1) */
+            --status-ok-bg: #E0F2FE;
+            --status-ok-border: #0369A1;
+            --status-warn-bg: #FEF3C7;
+            --status-warn-border: #92400E;
+            --status-crit-bg: #FEE2E2;
+            --status-crit-border: #991B1B;
+            --border-color: #94A3B8;
+            --focus-ring: #6B1D5C;
+            --font-scale: 1;
+            --para-spacing: 1.25em;
+            --line-height: 1.65;
+            --font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Verdana, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0B1120;
+            --bg-secondary: #1E293B;
+            --bg-accent: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #E2E8F0;
+            --brand-primary: #7DD3FC;
+            --brand-acacia: #F0ABFC;
+            --brand-gold: #FDE047;
+            --status-ok-bg: #0C4A6E;
+            --status-ok-border: #7DD3FC;
+            --status-warn-bg: #451A03;
+            --status-warn-border: #FCD34D;
+            --status-crit-bg: #450A0A;
+            --status-crit-border: #FCA5A5;
+            --border-color: #64748B;
+            --focus-ring: #F0ABFC;
+        }
+
+        [data-theme="high-contrast"] {
+            --bg-primary: #000000;
+            --bg-secondary: #000000;
+            --bg-accent: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --brand-primary: #00FFFF;
+            --brand-acacia: #FFFF00;
+            --brand-gold: #00FFFF;
+            --status-ok-bg: #000000;
+            --status-ok-border: #00FFFF;
+            --status-warn-bg: #000000;
+            --status-warn-border: #FFFF00;
+            --status-crit-bg: #000000;
+            --status-crit-border: #FF6B6B;
+            --border-color: #FFFFFF;
+            --focus-ring: #FFFF00;
+        }
+
+        [data-dyslexic="true"] {
+            --font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;
+            letter-spacing: 0.06em;
+            word-spacing: 0.14em;
+            --line-height: 1.85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: calc(20px * var(--font-scale));
+            line-height: var(--line-height);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Sección 4.12 ACACIA: Espaciado real entre párrafos mediante CSS sin líneas en blanco */
+        p {
+            margin-bottom: var(--para-spacing);
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enlace de salto para navegación por teclado y lectores de pantalla */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            z-index: 2000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 4px solid var(--focus-ring);
+        }
+
+        /* Barra Superior de Accesibilidad */
+        .a11y-toolbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--brand-acacia);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-tool {
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-tool:hover, .btn-tool:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-tool[aria-pressed="true"] {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border-color: var(--brand-acacia);
+        }
+
+        [data-theme="high-contrast"] .btn-tool[aria-pressed="true"],
+        [data-theme="dark"] .btn-tool[aria-pressed="true"] {
+            color: #000000;
+        }
+
+        /* Barra de progreso */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-accent);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 12.5%;
+            background: var(--brand-acacia);
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        /* Encabezado Principal limpio sin tramas ni degradados (Sección 4.8) */
+        header.session-header {
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--brand-acacia);
+            border-left: 12px solid var(--brand-acacia);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .unit-tag {
+            display: inline-block;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        [data-theme="high-contrast"] .unit-tag,
+        [data-theme="dark"] .unit-tag {
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 1.75em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--brand-primary);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--brand-acacia);
+        }
+
+        /* Navegación de Pestañas con soporte de teclado (Sección 6 ACACIA) */
+        nav.tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.65rem 0.5rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.78em;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="high-contrast"] .tab-btn[aria-selected="true"],
+        [data-theme="dark"] .tab-btn[aria-selected="true"] {
+            color: #000000;
+        }
+
+        section.tab-panel {
+            display: none;
+        }
+        section.tab-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .callout-box {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--brand-primary);
+            border-left: 8px solid var(--brand-primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+        }
+
+        .callout-warn {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            border-left-width: 8px;
+        }
+
+        .callout-ok {
+            background-color: var(--status-ok-bg);
+            border-color: var(--status-ok-border);
+            border-left-width: 8px;
+        }
+
+        .callout-crit {
+            background-color: var(--status-crit-bg);
+            border-color: var(--status-crit-border);
+            border-left-width: 8px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-top: 6px solid var(--brand-acacia);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .badge-label {
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.75em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        /* Tablas Simples Bidimensionales (Secciones 4.2 y 4.5 ACACIA) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.accessible-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        table.accessible-table caption {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-align: left;
+            background-color: var(--bg-accent);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.accessible-table th {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        [data-theme="high-contrast"] table.accessible-table th,
+        [data-theme="dark"] table.accessible-table th {
+            color: #000000;
+        }
+
+        table.accessible-table td {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        table.accessible-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Formularios y Controles Interactivos */
+        .field-block {
+            margin-bottom: 1.15rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 8px;
+            border: 2px solid var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9em;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-action {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border: 2px solid var(--brand-acacia);
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        [data-theme="high-contrast"] .btn-action,
+        [data-theme="dark"] .btn-action {
+            color: #000000;
+        }
+
+        .btn-action:hover, .btn-action:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .feedback-panel {
+            margin-top: 1.15rem;
+            padding: 1.15rem;
+            border-radius: 8px;
+            border: 3px solid var(--brand-primary);
+            background-color: var(--bg-accent);
+            display: none;
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+
+        ul.acacia-bullets, ol.acacia-list {
+            padding-left: 1.75rem;
+        }
+        ul.acacia-bullets li, ol.acacia-list li {
+            margin-bottom: 0.6rem;
+        }
+        ul.acacia-bullets li::marker, ol.acacia-list li::marker {
+            color: var(--brand-acacia);
+            font-weight: 700;
+        }
+
+        .panel-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        kbd {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            font-family: monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 680px) {
+            body { font-size: calc(18px * var(--font-scale)); }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar directamente al contenido principal de la Sesión 14</a>
+
+    <!-- Barra Universal de Accesibilidad (WCAG / UDL / ACACIA) -->
+    <div class="a11y-toolbar" role="region" aria-label="Barra de herramientas de accesibilidad y personalización">
+        <div class="toolbar-group">
+            <span style="font-weight: 700; font-size: 0.85em;">Accesibilidad:</span>
+            <button type="button" class="btn-tool" id="btn-dec-font" aria-label="Disminuir tamaño de letra">A−</button>
+            <button type="button" class="btn-tool" id="btn-inc-font" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" class="btn-tool" id="btn-dyslexia" aria-pressed="false">Lectura Fácil (Dislexia)</button>
+            <button type="button" class="btn-tool" id="btn-theme">Contraste: Estándar</button>
+        </div>
+        <div class="toolbar-group">
+            <button type="button" class="btn-tool" id="btn-read" aria-label="Escuchar narración de la sección actual">🔊 Narrar sección</button>
+            <button type="button" class="btn-tool" id="btn-stop-read" style="display:none;" aria-label="Detener narración en voz alta">⏹ Detener voz</button>
+        </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="8" aria-label="Progreso de módulos de la Sesión 14">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="contenido-principal" class="container">
+        <!-- Encabezado Único (Sección 4.3 ACACIA) -->
+        <header class="session-header">
+            <span class="unit-tag">Unidad III · Sesión 14 · Seguridad e Higiene Laboral</span>
+            <h1>Respuesta a Derrames Químicos</h1>
+            <p>
+                <strong>Objetivo de aprendizaje:</strong> Al finalizar la sesión, el estudiante reconocerá el procedimiento de respuesta ante derrames químicos en el laboratorio, de una manera segura de acuerdo con los procedimientos básicos.
+            </p>
+        </header>
+
+        <!-- Navegación entre las 8 secciones temáticas -->
+        <nav class="tabs-nav" role="tablist" aria-label="Secciones de la Sesión 14 (Use flechas izquierda y derecha para navegar)">
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" tabindex="0">1. Evaluación Inicial</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. Derrames Sólidos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Derrames Líquidos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Kit para Derrames</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. Protocolo General</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Secuencia Sólidos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-7" aria-selected="false" aria-controls="panel-7" tabindex="-1">7. Simulador Respuesta</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-8" aria-selected="false" aria-controls="panel-8" tabindex="-1">8. Guía ACACIA / UDL</button>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 1: EVALUACIÓN DE MAGNITUD Y TIPOS DE DERRAMES
+             ====================================================================== -->
+        <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
+            <div class="content-card">
+                <h2>Evaluación de la Magnitud y Peligrosidad del Derrame</h2>
+                <p>
+                    Antes de intervenir ante una fuga o vertido accidental, el personal debe valorar el volumen liberado y la naturaleza peligrosa de la sustancia:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card" style="border-top-color: var(--status-ok-border);">
+                        <span class="badge-label">Escenario 1 · Control Interno</span>
+                        <h3>Derrames Menores (Pequeñas Cantidades)</h3>
+                        <p>
+                            En su mayoría, los casos de derrames en el laboratorio se deben a <strong>pequeñas cantidades de productos</strong> y pueden ser controlados y eliminados de forma segura por el <strong>mismo personal del laboratorio</strong> utilizando el kit correspondiente y el EPP adecuado.
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--status-crit-border);">
+                        <span class="badge-label">Escenario 2 · Emergencia Mayor</span>
+                        <h3>Derrames de Gran Magnitud o Alta Peligrosidad</h3>
+                        <p>
+                            Si la magnitud del derrame es grande, o su peligrosidad es alta (sustancias extremadamente tóxicas, inflamables masivos o gases letales), <strong>se requerirá asistencia externa</strong> (brigadas especializadas o bomberos), evitando exponerse innecesariamente.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Tipos de Derrames en el Laboratorio</h2>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 1. Clasificación de los derrames según el estado físico y naturaleza del agente</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Categoría Principal</th>
+                                <th scope="col">Subtipos Específicos</th>
+                                <th scope="col">Consideración Operativa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Productos Sólidos</strong></td>
+                                <td>Polvos, cristales, sales oxidantes, metales reactivos, catalizadores sólidos.</td>
+                                <td>Requieren evitar la dispersión de polvo en el aire y verificar incompatibilidad con celulosa o agua antes de recogerlos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Productos Líquidos</strong></td>
+                                <td>
+                                    <ul class="acacia-bullets">
+                                        <li>Ácidos y bases (corrosivos)</li>
+                                        <li>Líquidos inflamables</li>
+                                        <li>Combinación de sustancias</li>
+                                        <li>Biológicos infecciosos</li>
+                                    </ul>
+                                </td>
+                                <td>Exigen contención perimetral rápida mediante materiales absorbentes inertes o inactivación química controlada para derrames menores.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <span>Sección 1 de 8</span>
+                <button type="button" class="btn-action" onclick="activateTab(2)">Continuar a Derrames de Productos Sólidos →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2: DERRAME DE PRODUCTOS QUÍMICOS SÓLIDOS
+             ====================================================================== -->
+        <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0">
+            <div class="content-card">
+                <h2>Manejo de Derrames de Productos Químicos Sólidos</h2>
+                <p>
+                    El procedimiento de recolección de un reactivo sólido depende directamente de su toxicidad, poder oxidante y reactividad con la humedad:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 2. Métodos específicos de recolección según la peligrosidad del sólido derramado</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo de Producto Sólido</th>
+                                <th scope="col">Procedimiento Seguro de Recolección</th>
+                                <th scope="col">Restricción Crítica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sólidos generales (baja toxicidad)</strong></td>
+                                <td>Como primera instancia, proceder a su <strong>barrido suave</strong> y vertido en un contenedor de residuos adecuado y etiquetado.</td>
+                                <td>Evitar movimientos bruscos que levanten nube de polvo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sólidos tóxicos</strong></td>
+                                <td>Es preferible proceder a su <strong>aspiración</strong> u otro sistema de captación cerrada en lugar del barrido manual.</td>
+                                <td>Nunca barrer en seco sin contención respiratoria, ya que dispersa partículas inhalables.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Productos oxidantes</strong><br>(nitratos, permanganatos, cloratos)</td>
+                                <td>Recoger con herramientas inertes (plástico o metal limpio no reactivo) evitando cualquier fricción o dispersión.</td>
+                                <td><strong>No deben recogerse con materiales de celulosa</strong> (papel, cartón, aserrín o trapos de algodón), ya que los oxidantes los atacan rápidamente y pueden provocar ignición; además, evitar la formación de polvo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Metales tóxicos o reactivos con agua</strong></td>
+                                <td>Se recogen únicamente por <strong>aspiración con filtros especiales</strong> o cubriendo con arena seca/inerte según la Hoja de Datos de Seguridad (HDS).</td>
+                                <td>Prohibido el contacto con agua o paños húmedos debido a reacciones violentas o liberación de gases inflamables/tóxicos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(1)">← Anterior: Evaluación Inicial</button>
+                <button type="button" class="btn-action" onclick="activateTab(3)">Continuar a Derrames de Productos Líquidos →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 3: DERRAME DE PRODUCTOS QUÍMICOS LÍQUIDOS
+             ====================================================================== -->
+        <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0">
+            <div class="content-card">
+                <h2>Manejo de Derrames de Productos Químicos Líquidos</h2>
+                <p>
+                    Para controlar derrames menores de sustancias líquidas en el laboratorio se emplean dos estrategias principales:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card" style="border-top-color: var(--brand-primary);">
+                        <span class="badge-label">Estrategia 1 · Neutralización</span>
+                        <h3>Inactivación</h3>
+                        <p>
+                            Se utiliza específicamente en el caso de <strong>derrames menores de ácidos o bases</strong>, en los que se neutralizan añadiendo <strong>bases débiles</strong> (por ejemplo, bicarbonato de sodio o carbonato de sodio) y <strong>ácidos débiles</strong> (como ácido cítrico o ácido acético diluido), respectivamente.
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--brand-acacia);">
+                        <span class="badge-label">Estrategia 2 · Contención Física</span>
+                        <h3>Absorción</h3>
+                        <p>
+                            Se utiliza un <strong>material absorbente</strong> (en presentación de polvo, gránulo o almohadillas/paños) o un <strong>gel solidificante</strong> para contener, rodear e inmovilizar el líquido derramado antes de recogerlo como residuo peligroso.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(2)">← Anterior: Derrames Sólidos</button>
+                <button type="button" class="btn-action" onclick="activateTab(4)">Continuar al Kit para Derrames →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 4: KIT PARA DERRAMES QUÍMICOS
+             ====================================================================== -->
+        <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0">
+            <div class="content-card">
+                <h2>Componentes del Kit para Derrames en el Laboratorio</h2>
+                <p>
+                    Todo laboratorio químico debe disponer de una estación o contenedor móvil de respuesta rápida equipado con los siguientes diez elementos:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 3. Inventario obligatorio del Kit para Derrames y función de cada componente</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">N.º</th>
+                                <th scope="col">Componente del Kit</th>
+                                <th scope="col">Categoría y Función Operativa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td><strong>Mascarilla de protección respiratoria</strong></td>
+                                <td>EPP · Protege las vías respiratorias contra vapores orgánicos, gases ácidos o polvos tóxicos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td><strong>Guantes (Látex, Nitrilo, Butilo, Viton, PVC)</strong></td>
+                                <td>EPP · Barrera dérmica seleccionada según la resistencia química específica del reactivo derramado.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3</strong></td>
+                                <td><strong>Bata de laboratorio u overol de manga larga</strong></td>
+                                <td>EPP · Protege la piel y la vestimenta contra salpicaduras durante las maniobras de contención.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4</strong></td>
+                                <td><strong>Lentes de protección visual (goggles)</strong></td>
+                                <td>EPP · Sella el contorno ocular frente a gotas o vapores irritantes.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5</strong></td>
+                                <td><strong>Recogedor de polvo y escoba</strong></td>
+                                <td>Herramienta · Permite recolectar sólidos y material absorbente saturado sin contacto manual directo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6</strong></td>
+                                <td><strong>Paños</strong></td>
+                                <td>Contención · Barreras absorbentes flexibles para cercar y secar superficies.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7</strong></td>
+                                <td><strong>Materiales absorbentes</strong></td>
+                                <td>Contención · Gránulos inertes, vermiculita o arena química para inmovilizar líquidos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>8</strong></td>
+                                <td><strong>Neutralizantes o absorbentes específicos</strong></td>
+                                <td>Tratamiento · Agentes químicos para inactivar ácidos o bases menores de forma controlada.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>9</strong></td>
+                                <td><strong>Bolsas para residuos</strong></td>
+                                <td>Envasado · Bolsas resistentes (calibre adecuado) para confinar y etiquetar los residuos generados.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>10</strong></td>
+                                <td><strong>Lámpara (linterna)</strong></td>
+                                <td>Iluminación · Permite inspeccionar áreas con poca luz o en caso de corte del suministro eléctrico.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(3)">← Anterior: Derrames Líquidos</button>
+                <button type="button" class="btn-action" onclick="activateTab(5)">Continuar al Protocolo General →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 5: ¿QUÉ HACER EN CASO DE UN DERRAME? (6 PASOS GENERALES)
+             ====================================================================== -->
+        <section id="panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0">
+            <div class="content-card">
+                <h2>¿Qué Hacer en Caso de un Derrame? (Secuencia General de 6 Pasos)</h2>
+                <p>
+                    Al producirse un derrame químico en el laboratorio, se debe ejecutar de forma ordenada el siguiente protocolo de seis etapas:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card" style="border-top-color: var(--status-crit-border);">
+                        <span class="badge-label">Paso 1</span>
+                        <h3>Dar aviso y evacuar el área</h3>
+                        <p>
+                            Alertar inmediatamente a los compañeros y al responsable del laboratorio, y desalojar a las personas no involucradas en la atención de la emergencia.
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--status-warn-border);">
+                        <span class="badge-label">Paso 2</span>
+                        <h3>Delimitar y señalar el lugar</h3>
+                        <p>
+                            Acordonar y colocar señalización visible en la zona donde ocurrió el derrame para impedir el paso accidental de otras personas.
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--status-ok-border);">
+                        <span class="badge-label">Paso 3</span>
+                        <h3>Ventilar el lugar</h3>
+                        <p>
+                            Aumentar la renovación de aire <strong>abriendo puertas y ventanas</strong> (y encendiendo campanas de extracción si es seguro hacerlo sin generar chispas).
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--brand-primary);">
+                        <span class="badge-label">Paso 4</span>
+                        <h3>Usar equipo de protección personal</h3>
+                        <p>
+                            Colocarse el EPP completo del kit (respirador con cartuchos, gafas de seguridad, bata/overol y guantes químicamente resistentes) antes de acercarse al vertido.
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--brand-acacia);">
+                        <span class="badge-label">Paso 5</span>
+                        <h3>Neutralizar o absorber</h3>
+                        <p>
+                            Contener el derrame desde el perímetro hacia el centro aplicando el material absorbente o el neutralizante adecuado según la naturaleza de la sustancia.
+                        </p>
+                    </article>
+
+                    <article class="item-card" style="border-top-color: var(--brand-gold);">
+                        <span class="badge-label">Paso 6</span>
+                        <h3>Limpiar el área</h3>
+                        <p>
+                            Recoger el material saturado en bolsas etiquetadas y <strong>limpiar el área</strong> una vez que el derrame haya sido completamente neutralizado o absorbido.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(4)">← Anterior: Kit para Derrames</button>
+                <button type="button" class="btn-action" onclick="activateTab(6)">Continuar a Secuencia para Derrame Sólido →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 6: PROCEDIMIENTO ESPECÍFICO PARA DERRAME SÓLIDO
+             ====================================================================== -->
+        <section id="panel-6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6" tabindex="0">
+            <div class="content-card">
+                <h2>Procedimiento Paso a Paso: Derrame Sólido</h2>
+                <div class="callout-box">
+                    <span class="badge-label">Lista de Verificación Operativa</span>
+                    <h3>6 Pasos para la Atención de un Derrame de Producto Sólido</h3>
+                    <ol class="acacia-list">
+                        <li><strong>Evacuación del área:</strong> Retirar al personal no esencial del entorno inmediato del derrame.</li>
+                        <li><strong>Limitación y señalización:</strong> Aislar y señalizar el perímetro afectado para evitar que se pise y disperse el sólido.</li>
+                        <li><strong>Utilizar lentes, mascarilla y guantes:</strong> Portar el equipo de protección personal antes de iniciar la recolección.</li>
+                        <li><strong>Recoger con una escobilla:</strong> Barrer suavemente hacia el recogedor (o aspirar con filtro especial si el sólido es tóxico o reactivo con agua, evitando materiales de celulosa si es oxidante).</li>
+                        <li><strong>Colocar el sólido recogido en una bolsa y etiquetarlo:</strong> Envasar el material recolectado en una bolsa resistente e identificarla claramente con el nombre del residuo y sus peligros.</li>
+                        <li><strong>Disposición del residuo:</strong> Entregar o depositar el residuo peligroso etiquetado conforme al procedimiento institucional de manejo de residuos.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(5)">← Anterior: Protocolo General</button>
+                <button type="button" class="btn-action" onclick="activateTab(7)">Ir al Simulador de Respuesta a Derrames →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 7: SIMULADOR INTERACTIVO DE RESPUESTA A DERRAMES
+             ====================================================================== -->
+        <section id="panel-7" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-7" tabindex="0">
+            <div class="content-card">
+                <h2>Simulador de Toma de Decisiones ante Derrames Químicos</h2>
+                <p>
+                    Selecciona un escenario de derrame en el laboratorio para determinar el procedimiento correcto, el método de control y las restricciones de seguridad aplicables:
+                </p>
+
+                <div class="field-block">
+                    <label for="sel-derrame">Selecciona el escenario del incidente:</label>
+                    <select id="sel-derrame">
+                        <option value="oxidante">1. Derrame de 150 g de permanganato de potasio o nitrato sólido (oxidante)</option>
+                        <option value="acido_menor">2. Derrame menor de 200 mL de ácido clorhídrico diluido en mesa</option>
+                        <option value="inflamable_grande">3. Rotura de garrafa de 4 litros de hexano inflamable con vapores intensos</option>
+                        <option value="metal_reactivo">4. Derrame de polvo fino de un catalizador metálico tóxico o reactivo con agua</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarDerrame()">Consultar Protocolo de Actuación</button>
+                <div id="fb-derrame" class="feedback-panel" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(6)">← Anterior: Secuencia Sólidos</button>
+                <button type="button" class="btn-action" onclick="activateTab(8)">Ver Guía ACACIA / UDL →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 8: CUMPLIMIENTO DE PAUTAS ACACIA / UDL / WCAG
+             ====================================================================== -->
+        <section id="panel-8" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-8" tabindex="0">
+            <div class="content-card">
+                <h2>Configuración de Accesibilidad Digital (Pautas ACACIA / WCAG)</h2>
+                <p>
+                    Este recurso web HTML5 ha sido diseñado siguiendo los criterios de accesibilidad digital del Proyecto ACACIA y los estándares WCAG 2.1 AAA:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 4. Verificación de criterios de accesibilidad digital aplicados a la Sesión 14</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio ACACIA / WCAG</th>
+                                <th scope="col">Implementación Técnica en este Recurso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Alternativa textual a infografías y pictogramas (Sección 4.1 ACACIA)</strong></td>
+                                <td>Todas las ilustraciones del flujo de 6 pasos ante derrames (aviso y evacuación, delimitación, ventilación, uso de respirador/goggles, neutralización/absorción y limpieza) y los ejemplos de reactivos se describen mediante texto estructurado y tablas semánticas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tipografía sin gracias y tamaño mínimo (&ge;14 pt)</strong></td>
+                                <td>Fuente <code>Trebuchet MS</code> en tamaño base de 20 px escalable mediante controles <code>A−</code> y <code>A+</code>, con opción de espaciado ampliado para dislexia.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Independencia del color y alto contraste</strong></td>
+                                <td>Las alertas de emergencia mayor y restricciones químicas combinan bordes gruesos, etiquetas textuales explícitas y contraste superior a 7:1.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Navegación por teclado y síntesis de voz</strong></td>
+                                <td>Control completo con <kbd>Tab</kbd>, <kbd>Flecha Izquierda</kbd> / <kbd>Flecha Derecha</kbd> entre pestañas y atajo <kbd>Alt</kbd>+<kbd>L</kbd> para narración en voz alta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(7)">← Anterior: Simulador Respuesta</button>
+                <button type="button" class="btn-action" onclick="activateTab(1)">↻ Volver a la Sección 1</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const totalTabs = 8;
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+        function activateTab(tabIndex) {
+            stopSpeech();
+            for (let i = 1; i <= totalTabs; i++) {
+                const panel = document.getElementById(`panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const isSelected = (i === tabIndex);
+
+                panel.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-selected', isSelected);
+                btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            const progressTrack = progressFill.parentElement;
+            progressFill.style.width = `${(tabIndex / totalTabs) * 100}%`;
+            progressTrack.setAttribute('aria-valuenow', tabIndex);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación por teclado en pestañas
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(idx + 1));
+            btn.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') {
+                    targetIdx = (idx + 1) % totalTabs;
+                } else if (e.key === 'ArrowLeft') {
+                    targetIdx = (idx - 1 + totalTabs) % totalTabs;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = totalTabs - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    activateTab(targetIdx + 1);
+                    tabButtons[targetIdx].focus();
+                }
+            });
+        });
+
+        // Escalado de fuente accesible
+        let currentScale = 1;
+        document.getElementById('btn-inc-font').addEventListener('click', () => {
+            if (currentScale < 1.45) {
+                currentScale = Math.round((currentScale + 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        document.getElementById('btn-dec-font').addEventListener('click', () => {
+            if (currentScale > 0.85) {
+                currentScale = Math.round((currentScale - 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        // Modo Lectura Fácil / Dislexia
+        const btnDyslexia = document.getElementById('btn-dyslexia');
+        btnDyslexia.addEventListener('click', () => {
+            const active = btnDyslexia.getAttribute('aria-pressed') === 'true';
+            btnDyslexia.setAttribute('aria-pressed', !active);
+            if (!active) {
+                document.documentElement.setAttribute('data-dyslexic', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-dyslexic');
+            }
+        });
+
+        // Selector de contraste
+        const themeList = ['standard', 'dark', 'high-contrast'];
+        const themeNames = ['Contraste: Estándar', 'Contraste: Oscuro', 'Contraste: Alto AAA'];
+        let themeIdx = 0;
+
+        document.getElementById('btn-theme').addEventListener('click', (e) => {
+            themeIdx = (themeIdx + 1) % themeList.length;
+            const selected = themeList[themeIdx];
+            if (selected === 'standard') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected);
+            }
+            e.target.textContent = themeNames[themeIdx];
+        });
+
+        // Narración en Voz Alta (Web Speech API)
+        const btnRead = document.getElementById('btn-read');
+        const btnStopRead = document.getElementById('btn-stop-read');
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            btnRead.style.display = 'inline-flex';
+            btnStopRead.style.display = 'none';
+        }
+
+        function startSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Este navegador no dispone de síntesis de voz.');
+                return;
+            }
+            stopSpeech();
+            const activePanel = document.querySelector('.tab-panel.active');
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.onend = stopSpeech;
+            utterance.onerror = stopSpeech;
+
+            btnRead.style.display = 'none';
+            btnStopRead.style.display = 'inline-flex';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        btnRead.addEventListener('click', startSpeech);
+        btnStopRead.addEventListener('click', stopSpeech);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+                e.preventDefault();
+                if (btnStopRead.style.display === 'inline-flex') {
+                    stopSpeech();
+                } else {
+                    startSpeech();
+                }
+            }
+        });
+
+        // Simulador de respuesta ante derrames
+        function evaluarDerrame() {
+            const esc = document.getElementById('sel-derrame').value;
+            const fb = document.getElementById('fb-derrame');
+            fb.classList.add('show');
+
+            const protocolos = {
+                oxidante: {
+                    nivel: 'Derrame Sólido Oxidante — Control Interno con Precaución Especial',
+                    pasos: '1) Evacuar y delimitar el área. 2) Portar lentes, mascarilla y guantes resistentes. 3) Recoger suavemente evitando formar polvo, envasar en bolsa etiquetada y disponer como residuo peligroso.',
+                    alerta: 'NUNCA utilices materiales de celulosa (papel, cartón o trapos de algodón) para recoger oxidantes (nitratos, permanganatos, cloratos), ya que los atacan rápidamente y pueden provocar combustión.'
+                },
+                acido_menor: {
+                    nivel: 'Derrame Líquido Menor de Ácido — Control por Inactivación / Absorción',
+                    pasos: '1) Avisar, evacuar personal no esencial, delimitar y ventilar abriendo puertas y ventanas. 2) Colocarse el EPP del kit (respirador, gafas, bata/overol y guantes). 3) Inactivar añadiendo una base débil de forma controlada o contener con material absorbente inerte. 4) Recoger en bolsa etiquetada y limpiar el área.',
+                    alerta: 'Aplica el neutralizante o absorbente desde los bordes hacia el centro y verifica la ausencia de vapores residuales antes de retirar el acordonamiento.'
+                },
+                inflamable_grande: {
+                    nivel: 'EMERGENCIA MAYOR — Gran Magnitud y Alta Peligrosidad',
+                    pasos: '1) Dar aviso inmediato, evacuar completamente el laboratorio y eliminar cualquier fuente de ignición sin ponerse en riesgo. 2) Solicitar asistencia externa especializada.',
+                    alerta: 'Cuando la magnitud del derrame es grande o su peligrosidad es alta, NO intentes controlarlo con el kit básico; evita exponerte innecesariamente.'
+                },
+                metal_reactivo: {
+                    nivel: 'Derrame Sólido Tóxico / Reactivo con Agua',
+                    pasos: '1) Evacuar, delimitar y señalizar el área. 2) Colocarse lentes, mascarilla de protección respiratoria y guantes. 3) Recoger exclusivamente mediante aspiración con filtros especiales.',
+                    alerta: 'Evita el barrido manual que disperse polvo tóxico y mantén estrictamente alejado el agua o cualquier paño húmedo.'
+                }
+            };
+
+            const item = protocolos[esc];
+            fb.innerHTML = `
+                <strong>Clasificación: ${item.nivel}</strong>
+                <p style="margin-top:0.5rem;"><strong>Secuencia de actuación:</strong> ${item.pasos}</p>
+                <p><strong>Restricción crítica:</strong> ${item.alerta}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
